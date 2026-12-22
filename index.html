@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dweep: your Mac has an island</title>
+<meta name="description" content="A free Mac app that turns the notch into something you use: music, a file shelf, timers and a vault.">
+<meta name="theme-color" content="#c5d0ce">
+<link rel="canonical" href="https://delta96040.github.io/dweep/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://delta96040.github.io/dweep/"><meta property="og:title" content="Dweep: your Mac has an island"><meta property="og:description" content="A free Mac app that turns the notch into something you use: music, a file shelf, timers and a vault."><meta property="og:image" content="https://delta96040.github.io/dweep/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon-64.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#install">Skip to download</a>
+<header><nav aria-label="Main"><a class="me" href="#top">Dweep</a><a class="in links" href="#hear">Music</a><a class="in links" href="#hold">Shelf</a><a class="in links" href="#time">Timer</a><a class="in links" href="#lock">Vault</a></nav><nav aria-label="Get Dweep"><a href="#install">Download</a><time class="in" id="clock"></time></nav></header>
+<div class="isl" id="isl" aria-hidden="true"><img data-h="208" src="assets/home-music.webp" alt=""><img data-h="256" src="assets/shelf-files.webp" alt=""><img data-h="208" src="assets/timer-running.webp" alt=""><img data-h="208" src="assets/vault-locked.webp" alt=""></div>
+<main id="top"><div class="stage" id="stage">
+<div class="mac" id="mac"><div class="lid"><div class="lcd" id="lcd"><canvas id="c" aria-hidden="true"></canvas><img id="mini" src="assets/home-music.webp" alt="Dweep open in a MacBook's notch, playing the song Slow Tide"><i></i></div><b id="seam"></b></div><div class="base"><div class="keys"></div><div class="pad"></div></div></div>
+<div class="title" id="title"><h1>Your Mac has an island.</h1><div class="row"><p class="lead">It's the black notch at the top of your screen. Dweep brings it to life.</p><div class="cta"><a class="get" data-dl href="https://github.com/delta96040/dweep/releases/latest/download/Dweep.dmg">Download for Mac</a><p class="fine">Free. macOS 26 or later, Apple silicon.</p></div></div></div>
+<div class="shore" aria-hidden="true"><div class="word">Hear</div><p class="say">A record that turns with your song. Drag the needle to skip, and read the lyrics as they're sung.</p><div class="word">Hold</div><p class="say">Drop files on the notch. They wait on the Shelf until you need them, or go out by AirDrop.</p><div class="word">Time</div><p class="say">A tank that drains as the minutes go. Close it and it counts on beside the notch.</p><div class="word">Lock</div><p class="say">A vault for photos, files and apps. It opens with a password or your fingerprint.</p></div>
+</div>
+<div class="fly"></div><div class="ch" id="hear"><div class="vh"><h2>Music</h2><p>A record that turns with your song. Drag the needle to skip, and read the lyrics as they're sung.</p></div></div><div class="ch" id="hold"><div class="vh"><h2>Shelf</h2><p>Drop files on the notch. They wait on the Shelf until you need them, or go out by AirDrop.</p></div></div><div class="ch" id="time"><div class="vh"><h2>Timer</h2><p>A tank that drains as the minutes go. Close it and it counts on beside the notch.</p></div></div><div class="ch last" id="lock"><div class="vh"><h2>Vault</h2><p>A vault for photos, files and apps. It opens with a password or your fingerprint.</p></div></div>
+<div class="under" id="under"><section class="g"><h2>Also on the island</h2><dl><dt>Clipboard</dt><dd>The last things you copied, ready to paste again.</dd><dt>Calendar</dt><dd>Your day on a line, with a Join button when a call is about to start.</dd><dt>Volume and charging</dt><dd>Levels fill the notch like water instead of covering the screen.</dd><dt>AirPods</dt><dd>Their name and battery when they connect.</dd><dt>Claude Code</dt><dd>The notch tells you when a session is waiting for an answer.</dd><dt>A cat</dt><dd>It walks along the menu bar. Tap it.</dd></dl></section>
+<section class="g" id="install"><div><h2>Getting it onto your Mac</h2><p>Dweep is made by one person and isn't registered with Apple, which costs $99 a year. So your Mac will ask you to confirm it, once. Only do this for apps from someone you trust.</p><a class="get" data-dl href="https://github.com/delta96040/dweep/releases/latest/download/Dweep.dmg">Download Dweep.dmg</a></div><ol><li>Open Dweep.dmg and drag Dweep into Applications.</li><li>Open Dweep. Your Mac says it can't check the app. Click Done.</li><li>Go to System Settings, then Privacy &amp; Security. Scroll down and click Open Anyway. The button stays there for about an hour after step 2.</li><li>Type your Mac password. The island opens and says hello.</li></ol></section>
+<footer><span>Dweep is Hindi for island.</span><span>No account, no ads.</span></footer></div></main>
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;uniform vec2 R;uniform float T,day;uniform vec4 wr;uniform sampler2D W;uniform vec4 rip[5];
+const float CY=.55,D=7.5,F=1.75,HZ=-.14;
+float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float hgt(vec2 p){float v=0.,a=.5;mat2 m=mat2(.8,-.6,.6,.8);vec2 q=p*vec2(.8,1.7);for(int i=0;i<5;i++){v+=a*ns(q+T*vec2(.22,.34)*(1.+float(i)*.35));q=m*q*2.03;a*=.47;}v*=.10;
+ for(int i=0;i<5;i++){float g=T-rip[i].z;if(g>0.&&g<5.){float d=length(p-rip[i].xy);v+=rip[i].w*.03*sin(d*13.-g*9.)*exp(-pow(d-g*.7,2.)*5.)*exp(-g*.8);}}return v;}
+vec3 sky(vec3 d){float y=max(d.y,0.);vec3 hor=mix(vec3(.80,.83,.79),vec3(.66,.71,.72),day),top=mix(vec3(.52,.61,.60),vec3(.32,.41,.45),day);vec3 c=mix(hor,top,pow(y,.6));
+ float s=max(dot(d,normalize(vec3(.40,.07,-1.))),0.);return c+vec3(1.,.60,.20)*(pow(s,22.)*.09+pow(s,420.)*.38)*(1.-day*.5);}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro=vec3(0.,CY,D),rd=normalize(vec3(uv.x,uv.y-HZ,-F));vec3 c;
+ if(rd.y>-.0008)c=sky(rd);else{float t=-ro.y/rd.y;vec3 p=ro+rd*t;float k=1./(1.+t*t*.02);vec2 e=vec2(.015+t*.0015,0.);float h=hgt(p.xz);
+  vec3 n=normalize(vec3((h-hgt(p.xz+e.xy))/e.x*k,1.,(h-hgt(p.xz+e.yx))/e.x*k)),q=reflect(rd,n);q.y=abs(q.y)+.002;float fr=.04+.96*pow(1.-max(dot(-rd,n),0.),5.);
+  vec3 l=sky(q);float w=0.;
+  if(p.z>0.&&q.z<0.){vec3 z=p+q*(-p.z/q.z);vec2 u=vec2((z.x-wr.x)/wr.z,(z.y-wr.y)/wr.w);if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.&&z.y>0.)w=texture2D(W,vec2(u.x,1.-u.y)).a;}
+  vec3 deep=mix(vec3(.10,.19,.19),vec3(.05,.11,.13),day);c=mix(deep,l,clamp(fr*.85+.14,0.,1.));c=mix(c,vec3(.012,.035,.036),w*.86);c=mix(c,sky(vec3(rd.x,0.,rd.z)),1.-exp(-max(t-9.,0.)*.03));}
+ c=pow(c,vec3(1./2.2));c+=(h1(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(c,1.);}
+</script>
+<script src="sea.js"></script></body></html>

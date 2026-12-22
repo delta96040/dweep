@@ -1,0 +1,44 @@
+:root{--mist:#c5d0ce;--ink:#10201f;--ink2:#3b4f4d;--deep:#122224;--foam:#e6ecea;--foam2:#a9bbb8;--saffron:#ffb347;--gut:clamp(20px,4vw,64px);--line:76.8vh;--k:1;--disp:Optima,Candara,serif}
+*{box-sizing:border-box;margin:0}body{background:var(--mist);color:var(--ink);font:500 18px/1.5 "Avenir Next",Avenir,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:48px;z-index:99;background:#fff;padding:8px 12px}
+h1,h2,.word{font-family:var(--disp);font-weight:700;letter-spacing:-.025em}
+.stage{position:fixed;inset:0;overflow:hidden;perspective:1800px;perspective-origin:50% 30%}
+/* The header is the Mac's menu bar. */
+header{position:fixed;z-index:21;inset:0 0 auto;height:44px;padding:0 var(--gut);display:flex;justify-content:space-between;align-items:center;font-size:16px;pointer-events:none}
+header nav{display:flex;gap:20px;align-items:center}header a{pointer-events:auto;text-decoration:none;padding:6px 0}header a:hover{text-decoration:underline;text-underline-offset:4px}header .me{font-weight:700}
+header .in{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.landed header .in{opacity:1;visibility:visible}header time{font-variant-numeric:tabular-nums}
+html:not(.landed) time.in{display:none}
+.under-now header{color:var(--foam);background:var(--deep)}.under-now :focus-visible{outline-color:var(--saffron)}
+.mac{position:absolute;left:50%;top:45vh;width:min(50vw,86vh);aspect-ratio:16/10.35;margin-left:calc(min(50vw,86vh)/-2);transform-style:preserve-3d;transform-origin:50% 0}
+.lid{position:absolute;inset:0;background:#0b0b0c;border-radius:2.2% 2.2% .6% .6%/3.4% 3.4% 1% 1%;padding:1.25%;box-shadow:inset 0 0 0 1px #4c5554}
+.lcd{position:relative;width:100%;height:100%;background:linear-gradient(#cfd8d6,#e4e8e4 62%,#8b9b9a);border-radius:1.2% 1.2% 0 0/1.9% 1.9% 0 0;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lcd i{position:absolute;left:50%;top:0;width:13.6%;height:3.5%;transform:translateX(-50%);background:#000;border-radius:0 0 .5em .5em}
+/* Covers the light hairline between the bezel and the small island. */
+#seam{position:absolute;left:21.85%;right:21.85%;top:0;padding-top:calc(1.25% + 2px);background:#000}
+.lcd img{position:absolute;left:50%;top:0;width:58%;height:auto;transform:translateX(-50%)}
+.base{position:absolute;left:-1%;right:-1%;top:100%;height:66%;transform-origin:50% 0;transform:rotateX(78deg);background:linear-gradient(#7f8887,#c4cbc9 12%,#b4bcba);border-radius:0 0 3% 3%}
+.keys{position:absolute;left:9%;right:9%;top:9%;height:46%;background:repeating-linear-gradient(90deg,transparent 0 6.4%,#87908e 6.4% 7.14%),repeating-linear-gradient(#17191a 0 17%,#87908e 17% 20%);border-radius:4px}
+.pad{position:absolute;left:33%;right:33%;top:61%;height:33%;background:#a7b0ae;border-radius:6px}
+.title{position:absolute;inset:64px var(--gut) auto}h1{font-size:min(9.3vw,18vh);line-height:1;white-space:nowrap}
+.title .row{display:flex;justify-content:space-between;margin-top:22px}.lead{width:15em;text-wrap:pretty}.cta{width:15em}
+.get{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:0 0 18px 18px;transition:padding .25s cubic-bezier(.2,.9,.3,1.2)}.get:hover{padding-bottom:20px}.get:active{padding-bottom:12px}.fine{font-size:15px;color:var(--ink2);margin-top:10px}
+/* The page's own notch */
+.isl{position:fixed;z-index:20;left:50%;top:0;visibility:hidden;background:#000;border-radius:0 0 10px 10px;overflow:hidden;transition:width .55s cubic-bezier(.2,1.15,.3,1),height .55s cubic-bezier(.2,1.15,.3,1),margin .55s cubic-bezier(.2,1.15,.3,1),border-radius .4s}
+.landed .isl{visibility:visible}.isl.open{border-radius:0 0 calc(30px*var(--k)) calc(30px*var(--k))}
+.isl img{position:absolute;left:50%;top:0;width:calc(440px*var(--k));height:auto;transform:translateX(-50%);opacity:0;transition:opacity .2s}.isl.open img.now{opacity:1;transition:opacity .35s .15s}
+/* Words stand in the water: everything under the waterline is cut off, the sea draws the rest. */
+.shore{position:absolute;inset:0 0 auto;height:var(--line);overflow:hidden}
+.word{letter-spacing:.025em;position:absolute;left:var(--gut);bottom:0;font-size:min(43vh,21vw);line-height:1;white-space:nowrap;visibility:hidden}
+.say{position:absolute;right:var(--gut);bottom:26px;width:15.5em;font-size:20px;line-height:1.45;text-wrap:pretty;opacity:0;visibility:hidden}
+.fly{height:100vh}.ch{scroll-margin-top:-42vh}.under section{scroll-margin-top:88px}.ch{height:125vh;position:relative}.ch.last{height:165vh}
+.under{position:relative;z-index:15;background:var(--deep);color:var(--foam);padding:128px var(--gut) 48px;font-weight:400}
+.under h2{font-size:clamp(34px,4.4vw,68px);line-height:1.03;max-width:9em;text-wrap:balance}.under .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,7vw,112px)}
+.under dl{display:grid;grid-template-columns:9.5em 1fr;gap:18px 24px}.under dt{font-weight:600}.under dd,.under p{color:var(--foam2)}.under .g+.g{margin-top:144px}.under p{max-width:27em;margin-top:18px;text-wrap:pretty}
+.under ol{padding-left:1.3em;display:grid;align-content:start;gap:22px}.under li::marker{color:var(--saffron);font-weight:700}.under .get{background:var(--saffron);color:#1b1204;margin-top:28px}
+footer{margin-top:112px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--foam2);font-size:16px}
+@media(max-width:1180px){header .in.links{display:none}}
+@media(max-width:760px){header .in{display:none}header{z-index:19}.mac{width:88vw;margin-left:-44vw;top:59vh}.title{top:60px}h1{font-size:15vw;white-space:normal;line-height:.98}.title .row{display:block;margin-top:14px}.lead{width:auto;margin-bottom:18px}.word{font-size:36vw}.say{left:var(--gut);right:var(--gut);width:auto;font-size:18px;bottom:calc(30vw + 16px)}.under .g{grid-template-columns:minmax(0,1fr)}.under dl{grid-template-columns:1fr;gap:2px}.under dd{margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){.isl,.isl img,.get{transition:none!important}}
