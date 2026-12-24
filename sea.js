@@ -1,9 +1,11 @@
-const $=i=>document.getElementById(i),root=document.documentElement,mac=$('mac'),lcd=$('lcd'),cv=$('c'),isl=$('isl'),mini=$('mini'),title=$('title'),under=$('under'),imgs=[...isl.children],words=[...document.querySelectorAll('.word')],says=[...document.querySelectorAll('.say')],chs=[...document.querySelectorAll('.ch')];
+const $=i=>document.getElementById(i),root=document.documentElement,mac=$('mac'),lcd=$('lcd'),cv=$('c'),isl=$('isl'),mini=$('mini'),title=$('title'),under=$('under'),imgs=[...isl.children],pet=$('pet'),all=$('all'),locked=$('locked'),deep=$('deep'),looks=[...$('looks').querySelectorAll('b')],picks=[...$('words').querySelectorAll('button')],words=[...document.querySelectorAll('.word')],says=[...document.querySelectorAll('.say')],chs=[...document.querySelectorAll('.ch')];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,LINE=.768,CY=.55,D=7.5,F=1.75,HZ=-.14;
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,cl=x=>Math.min(Math.max(x,0),1),sm=x=>{x=cl(x);return x*x*(3-2*x)};
-let W,H,S,k,sw,sh,pad,top0,Lw,Lh,landed=false,now=-1,rise=0,day=0,ask=0;
-function measure(){W=innerWidth;H=$('stage').clientHeight;const mw=mac.offsetWidth,mh=mac.offsetHeight;pad=mw*.0125;sw=mw-2*pad;sh=mh-2*pad;top0=mac.offsetTop;S=Math.max(W/sw,H/sh)*1.004;Lw=sw*S;Lh=sh*S;
-  k=Math.min(W<761?(W-16)/440:1.6,H*.405/256);root.style.setProperty('--k',k);root.style.setProperty('--line',Lh*LINE+'px');fit()}
+let W,H,S,k,sw,sh,pad,top0,Lw,Lh,landed=false,now=-1,rise=0,day=0,ask=0,look=0,pick=0,avail=0,wideRoom=0;
+function measure(){W=innerWidth;H=$('stage').clientHeight;const mw=mac.offsetWidth,mh=mac.offsetHeight;
+  // The Mac starts below the words, however short the window is. Its tilt lifts one corner a little.
+  mac.style.top='';mac.style.top=Math.max(mac.offsetTop,title.offsetTop+title.offsetHeight+24+mw*.03)+'px';pad=mw*.0125;sw=mw-2*pad;sh=mh-2*pad;top0=mac.offsetTop;S=Math.max(W/sw,H/sh)*1.004;Lw=sw*S;Lh=sh*S;
+  k=Math.min(W<761?(W-16)/440:1.6,H*.405/256);avail=wideRoom=W-16;if(W>760){const was=root.classList.contains('landed');root.classList.add('landed');const edge=e=>{const b=e.getBoundingClientRect();return b.width?Math.min(b.right,W-b.left)+20:0},ends=l=>W-2*Math.max(...l.map(edge));const head=document.querySelector('header'),links=[...head.querySelectorAll('a')];wideRoom=ends(links.filter(a=>!a.classList.contains('in')));k=Math.min(k,ends(links)/440);root.classList.toggle('landed',was)}root.style.setProperty('--k',k);root.style.setProperty('--line',Lh*LINE+'px');fit()}
 function frame(){ask=0;const y=scrollY,p=still?(y>H*.4?1:0):cl(y/(H*.95)),e=ease(p);
  const tx=-top0-pad*S;mac.style.transform=`translate3d(0,${tx*e}px,0) scale(${1+(S-1)*e}) rotateX(${-14*(1-e)}deg) rotateY(${-13*(1-e)*(1-p)}deg)`;
  title.style.opacity=1-cl(p*3.6);title.style.visibility=p>.28?'hidden':'visible';
@@ -12,9 +14,17 @@ function frame(){ask=0;const y=scrollY,p=still?(y>H*.4?1:0):cl(y/(H*.95)),e=ease
  now=-1;rise=0;let q=0;chs.forEach((c,i)=>{const b=c.getBoundingClientRect(),len=H*1.25,t=(-b.top)/len;if(t>=-.06&&t<.94){now=i;q=t}});
  if(now>=0)rise=still?1:sm((q+.06)/.24)*(1-sm((q-.74)/.18));
  words.forEach((w,i)=>{const on=i===now&&landed;w.style.visibility=on?'visible':'hidden';w.style.transform=on?`translateY(${drop(1-rise)}px)`:'';const s=says[i];s.style.visibility=on?'visible':'hidden';s.style.opacity=on?sm((rise-.6)/.4):0});
- const open=landed&&now>=0&&q>.0&&q<.88;imgs.forEach((a,i)=>a.classList.toggle('now',i===now));isl.classList.toggle('open',open);
- const nw=W<761?104:Math.max(Math.min(sw*S*.136,210),120),nh=Math.min(sh*S*.035,38),w=open?440*k:nw,h=open?imgs[now].dataset.h*k:nh;isl.style.width=w+'px';isl.style.height=h+'px';isl.style.marginLeft=-w/2+'px';
- day=cl((y-H)/(H*5));root.classList.toggle('under-now',under.getBoundingClientRect().top<30);wake()}
+ // One notch for the whole page: a chapter, a word or the lock screen decides what it shows.
+ const mid=H*.5,A=all.getBoundingClientRect(),L=locked.getBoundingClientRect(),inAll=A.top<=mid&&A.bottom>mid,inLock=L.top<=mid&&L.bottom>mid;
+ let on=null;if(landed&&inLock)on=imgs.find(a=>'lock'in a.dataset);else if(landed&&inAll)on=imgs.find(a=>a.dataset.word==pick);else if(landed&&A.top>mid&&now>=0&&q>0&&q<.88)on=imgs.filter(a=>a.dataset.ch==now)[now===1?look:0];
+ imgs.forEach(a=>a.classList.toggle('now',a===on));isl.classList.toggle('open',!!on);
+ const pw=on?(W<1081&&on.dataset.w>800?440:+on.dataset.w):0,f=on?Math.min(k,(pw>800?wideRoom:avail)/pw):1,flat=on&&on.dataset.h<100;
+ if(on)on.style.width=pw*f+'px';
+ const nw=W<761?104:Math.max(Math.min(sw*S*.136,210),120),nh=Math.min(sh*S*.035,38),w=on?pw*f:nw,h=on?on.dataset.h*f:nh;isl.style.width=w+'px';isl.style.height=h+'px';isl.style.marginLeft=-w/2+'px';isl.style.borderRadius=on?`0 0 ${(flat&&pw<500?10:flat?20:30)*f}px ${(flat&&pw<500?10:flat?20:30)*f}px`:'';
+ const petOn=landed&&inAll&&!on;pet.classList.toggle('on',petOn);pet.style.marginLeft=nw/2+10+'px';
+ looks.forEach((b,i)=>b.classList.toggle('on',i===look));
+ root.classList.toggle('wide',!!on&&W>760&&pw>800);root.classList.toggle('is-locked',L.top<=22&&L.bottom>44||!!on&&W<761);
+ day=cl((y-H)/(H*6));root.classList.toggle('under-now',deep.getBoundingClientRect().top<30);wake()}
 // The word's letters stop at the baseline: what hangs lower is under water.
 let base=0,asc=0;const drop=u=>base+u*asc*1.06;
 function fit(){const f=parseFloat(getComputedStyle(words[0]).fontSize),x=document.createElement('canvas').getContext('2d');x.font=`700 ${f}px Optima,Candara,serif`;const a=x.measureText('Hold');const box=a.fontBoundingBoxAscent+a.fontBoundingBoxDescent;base=(f-box)/2+a.fontBoundingBoxDescent;asc=a.actualBoundingBoxAscent;texts&&texts()}
@@ -34,8 +44,8 @@ function draw(n){raf=0;const dt=(n-last)/1000;last=n;gl.uniform2f(u.R,cv.width,c
  if(landed&&Lw>W*1.1){gl.enable(gl.SCISSOR_TEST);const s=cv.width/Lw;gl.scissor((Lw-W)/2*s-1,0,W*s+2,cv.height)}else gl.disable(gl.SCISSOR_TEST);
  gl.drawArrays(gl.TRIANGLES,0,3);if(dt>.028&&dt<.1){if(++slow>30&&q>.55){slow=0;q*=.8;sizeSea()}}else slow=Math.max(slow-1,0);if(!still&&seen()&&!document.hidden)raf=requestAnimationFrame(draw)}
 const seen=()=>under.getBoundingClientRect().top>0;wake=()=>{if(!raf&&seen()&&!document.hidden){last=performance.now();raf=requestAnimationFrame(draw)}};document.addEventListener('visibilitychange',wake)}
-const all=()=>{measure();window.sizeSea&&sizeSea();frame()};addEventListener('scroll',req,{passive:true});addEventListener('resize',all);
-const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};tick();setInterval(tick,10000);all();document.fonts.ready.then(all)
+const redo=()=>{measure();window.sizeSea&&sizeSea();frame()};addEventListener('scroll',req,{passive:true});addEventListener('resize',redo);
+const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};tick();setInterval(tick,10000);redo();document.fonts.ready.then(redo)
 // Download: a Mac gets the file and lands on the steps; a phone sends the page to the Mac instead.
 const phone=/iPhone|iPad|Android/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 document.querySelectorAll('[data-dl]').forEach(b=>{
@@ -45,3 +55,9 @@ document.querySelectorAll('[data-dl]').forEach(b=>{
   e.preventDefault();const url=location.href.split('#')[0];
   try{if(navigator.share)await navigator.share({title:'Dweep for Mac',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied'}}catch{}
  })});
+
+// Point at a word and the notch opens for it. Keys and taps work too.
+const choose=i=>{pick=i;picks.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));$('nt').textContent=picks[i].textContent;$('np').textContent=$('w'+i).textContent;req()};
+picks.forEach((b,i)=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')choose(i)});b.addEventListener('focus',()=>choose(i));b.addEventListener('click',()=>choose(i))});choose(0);
+// Home shows its three looks in turn while it's on screen.
+if(!still)setInterval(()=>{if(now===1&&!document.hidden){look=(look+1)%3;req()}},2600);
